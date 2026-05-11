@@ -6,93 +6,589 @@
 <title>Desert Highway Mirage Warning System</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
-body{background:#071423;padding:25px;}
-.poster{max-width:1250px;margin:auto;background:#f8f6f1;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
-.top-strip{height:12px;background:linear-gradient(to right,#ef4444 0 15%,white 15% 17%,black 17% 19%,#16a34a 19% 100%);}
-.hero{position:relative;padding:60px 60px 120px;background:linear-gradient(rgba(255,255,255,0.82),rgba(255,255,255,0.82)),url('uae-mirage-road.png');background-size:cover;background-position:center;}
-.flag{position:absolute;top:40px;right:40px;width:150px;border-radius:6px;box-shadow:0 10px 25px rgba(0,0,0,0.2);}
-.title{font-size:85px;font-weight:900;line-height:.95;color:#071830;max-width:900px;}
-.student{margin-top:14px;font-size:20px;color:#475569;font-weight:700;}
-.subtitle{margin-top:25px;font-size:26px;font-weight:800;color:#071830;max-width:800px;}
-.desc{margin-top:18px;max-width:720px;font-size:20px;line-height:1.6;color:#1f2937;}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:-70px 40px 0;position:relative;z-index:10;}
-.card{background:white;border-radius:18px;padding:24px;display:flex;gap:18px;box-shadow:0 12px 30px rgba(0,0,0,.12);}
-.icon{min-width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:28px;font-weight:900;}
-.red{background:#dc2626}.green{background:#047857}.navy{background:#0f2746}
-.content{padding:35px 40px 50px;}
-.section{margin-top:24px;background:white;border-radius:18px;padding:28px;border:1px solid #e2e8f0;}
-.label{color:#047857;font-size:14px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
-h2{font-size:48px;color:#071830;margin-bottom:16px;line-height:1.1;}
-h3{font-size:22px;margin-bottom:8px;color:#071830;}
-p{color:#1f2937;line-height:1.7;}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}
-.dark{background:#071830;color:white;border-radius:18px;padding:30px;}
-.dark h2,.dark p{color:white;}
-.mirage-img{border-radius:18px;overflow:hidden;position:relative;min-height:280px;background:url('uae-mirage-road.png');background-size:cover;background-position:center;}
-.mirage-img span{position:absolute;bottom:20px;left:20px;background:white;padding:12px 16px;border-radius:12px;font-weight:700;}
-table{width:100%;border-collapse:collapse;margin-top:20px;border-radius:12px;overflow:hidden;}
-th{background:#047857;color:white;padding:14px;text-align:left;}
-td{padding:14px;border:1px solid #e2e8f0;}
-tr:nth-child(even){background:#f8fafc;}
-.screenshots{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;}
-.shot{background:#f8fafc;border-radius:16px;padding:16px;border:1px solid #dbe3ee;}
-.shot img{width:100%;border-radius:12px;margin-top:12px;}
-.model{width:100%;border-radius:18px;margin-top:18px;border:1px solid #dbe3ee;}
-.system-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:24px;}
-.system-card{background:#f8fafc;border-radius:16px;padding:14px;border:1px solid #dbe3ee;text-align:center;}
-.system-card img{width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:12px;}
-.bottom{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px;}
-.info{background:white;border-radius:18px;padding:18px;border:1px solid #dbe3ee;display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:center;}
-.info img{width:100%;height:170px;object-fit:cover;border-radius:14px;}
-ul{padding-left:20px;margin-top:10px;}
-li{margin-bottom:8px;line-height:1.6;}
-.sustain{margin-top:24px;border-radius:18px;padding:28px;background:linear-gradient(to right,rgba(7,24,48,.92),rgba(7,24,48,.7)),url('uae-mirage-road.png');background-size:cover;background-position:center;color:white;}
-.sustain h2,.sustain p{color:white;}
-.final{margin-top:24px;background:#071830;border-radius:18px;padding:28px;color:white;}
-.final h2,.final p{color:white;}
-@media(max-width:950px){.cards,.grid,.screenshots,.system-grid,.bottom{grid-template-columns:1fr}.info{grid-template-columns:1fr}.title{font-size:55px}}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#071423;
+color:#0f172a;
+}
+
+.navbar{
+position:sticky;
+top:0;
+z-index:999;
+background:rgba(7,20,35,0.88);
+backdrop-filter:blur(14px);
+border-bottom:1px solid rgba(255,255,255,0.12);
+}
+
+.nav-inner{
+max-width:1200px;
+margin:auto;
+padding:16px 24px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.logo{
+color:white;
+font-weight:900;
+font-size:18px;
+letter-spacing:0.5px;
+}
+
+.nav-links{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.nav-links a{
+color:#dbeafe;
+text-decoration:none;
+font-size:14px;
+font-weight:700;
+padding:8px 12px;
+border-radius:999px;
+transition:0.25s;
+}
+
+.nav-links a:hover{
+background:#ffffff;
+color:#071423;
+}
+
+.hero{
+min-height:92vh;
+position:relative;
+display:flex;
+align-items:center;
+background:
+linear-gradient(to right, rgba(7,20,35,0.94), rgba(7,20,35,0.55), rgba(7,20,35,0.18)),
+url('uae-mirage-road.png');
+background-size:cover;
+background-position:center;
+overflow:hidden;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+inset:auto 0 0 0;
+height:160px;
+background:linear-gradient(to top,#071423,transparent);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:1200px;
+width:100%;
+margin:auto;
+padding:80px 28px;
+color:white;
+}
+
+.flag{
+width:120px;
+border-radius:8px;
+box-shadow:0 12px 30px rgba(0,0,0,0.28);
+margin-bottom:28px;
+}
+
+.title{
+font-size:clamp(48px,8vw,96px);
+line-height:0.95;
+font-weight:900;
+max-width:950px;
+letter-spacing:-2px;
+}
+
+.student{
+margin-top:18px;
+font-size:20px;
+font-weight:700;
+color:#cbd5e1;
+}
+
+.subtitle{
+margin-top:28px;
+font-size:clamp(22px,3vw,34px);
+font-weight:900;
+max-width:850px;
+}
+
+.desc{
+margin-top:18px;
+font-size:20px;
+line-height:1.7;
+max-width:720px;
+color:#e5e7eb;
+}
+
+.hero-buttons{
+display:flex;
+flex-wrap:wrap;
+gap:14px;
+margin-top:32px;
+}
+
+.btn{
+text-decoration:none;
+padding:14px 20px;
+border-radius:999px;
+font-weight:900;
+transition:0.25s;
+}
+
+.btn-primary{
+background:white;
+color:#071423;
+}
+
+.btn-primary:hover{
+transform:translateY(-3px);
+box-shadow:0 16px 28px rgba(0,0,0,0.25);
+}
+
+.btn-secondary{
+border:1px solid rgba(255,255,255,0.45);
+color:white;
+}
+
+.btn-secondary:hover{
+background:white;
+color:#071423;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:0 28px;
+}
+
+.section{
+padding:90px 0;
+}
+
+.section-card{
+background:#f8f6f1;
+border:1px solid rgba(255,255,255,0.08);
+border-radius:28px;
+padding:36px;
+box-shadow:0 20px 55px rgba(0,0,0,0.22);
+}
+
+.section-title{
+font-size:clamp(36px,5vw,60px);
+line-height:1.05;
+color:#071830;
+margin-bottom:18px;
+}
+
+.label{
+color:#047857;
+font-size:14px;
+font-weight:900;
+letter-spacing:1.5px;
+text-transform:uppercase;
+margin-bottom:10px;
+}
+
+p{
+font-size:18px;
+line-height:1.75;
+color:#1f2937;
+}
+
+.overview-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+margin-top:-70px;
+position:relative;
+z-index:10;
+}
+
+.overview-card{
+background:white;
+border-radius:24px;
+padding:28px;
+box-shadow:0 18px 45px rgba(0,0,0,0.20);
+transition:0.25s;
+}
+
+.overview-card:hover{
+transform:translateY(-8px);
+}
+
+.icon{
+width:64px;
+height:64px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:30px;
+font-weight:900;
+margin-bottom:18px;
+}
+
+.red{background:#dc2626;}
+.green{background:#047857;}
+.navy{background:#0f2746;}
+
+h3{
+font-size:24px;
+color:#071830;
+margin-bottom:8px;
+}
+
+.two-col{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:28px;
+align-items:stretch;
+}
+
+.dark-panel{
+background:#071830;
+color:white;
+border-radius:28px;
+padding:38px;
+box-shadow:0 20px 50px rgba(0,0,0,0.25);
+}
+
+.dark-panel h2,
+.dark-panel p{
+color:white;
+}
+
+.image-panel{
+min-height:420px;
+border-radius:28px;
+background:url('uae-mirage-road.png');
+background-size:cover;
+background-position:center;
+position:relative;
+overflow:hidden;
+box-shadow:0 20px 50px rgba(0,0,0,0.25);
+}
+
+.image-panel span{
+position:absolute;
+left:26px;
+bottom:26px;
+background:white;
+color:#071830;
+padding:14px 18px;
+border-radius:16px;
+font-weight:900;
+box-shadow:0 10px 24px rgba(0,0,0,0.2);
+}
+
+.table-wrap{
+overflow:auto;
+margin-top:24px;
+border-radius:16px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:760px;
+background:white;
+}
+
+th{
+background:#047857;
+color:white;
+padding:16px;
+text-align:left;
+font-size:15px;
+}
+
+td{
+padding:16px;
+border:1px solid #e2e8f0;
+font-size:15px;
+color:#1f2937;
+}
+
+tr:nth-child(even){
+background:#f8fafc;
+}
+
+.screenshot-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:24px;
+margin-top:26px;
+}
+
+.shot{
+background:#f8fafc;
+border:1px solid #dbe3ee;
+border-radius:22px;
+padding:20px;
+}
+
+.shot img{
+width:100%;
+border-radius:16px;
+margin-top:14px;
+border:1px solid #cbd5e1;
+}
+
+.model{
+width:100%;
+border-radius:24px;
+margin-top:24px;
+border:1px solid #dbe3ee;
+box-shadow:0 18px 45px rgba(15,23,42,0.15);
+}
+
+.system-grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:18px;
+margin-top:28px;
+}
+
+.system-card{
+background:white;
+border:1px solid #dbe3ee;
+border-radius:22px;
+padding:18px;
+text-align:center;
+transition:0.25s;
+}
+
+.system-card:hover{
+transform:translateY(-6px);
+box-shadow:0 16px 35px rgba(0,0,0,0.14);
+}
+
+.system-card img{
+width:100%;
+height:130px;
+object-fit:cover;
+border-radius:16px;
+margin-bottom:14px;
+}
+
+.bottom-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:26px;
+}
+
+.info-card{
+background:#f8f6f1;
+border-radius:28px;
+padding:28px;
+display:grid;
+grid-template-columns:190px 1fr;
+gap:22px;
+box-shadow:0 20px 50px rgba(0,0,0,0.20);
+}
+
+.info-card img{
+width:100%;
+height:190px;
+object-fit:cover;
+border-radius:20px;
+}
+
+ul{
+padding-left:22px;
+margin-top:10px;
+}
+
+li{
+font-size:17px;
+line-height:1.65;
+margin-bottom:8px;
+color:#1f2937;
+}
+
+.sustain{
+background:
+linear-gradient(to right, rgba(7,24,48,0.96), rgba(7,24,48,0.72)),
+url('uae-mirage-road.png');
+background-size:cover;
+background-position:center;
+border-radius:28px;
+padding:42px;
+box-shadow:0 20px 55px rgba(0,0,0,0.24);
+}
+
+.sustain h2,
+.sustain p{
+color:white;
+}
+
+.final{
+background:#f8f6f1;
+border-top:8px solid #047857;
+border-radius:28px;
+padding:42px;
+box-shadow:0 20px 55px rgba(0,0,0,0.22);
+}
+
+.reveal{
+opacity:0;
+transform:translateY(50px);
+transition:all 0.8s ease;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+.reveal-left{
+opacity:0;
+transform:translateX(-60px);
+transition:all 0.9s ease;
+}
+
+.reveal-right{
+opacity:0;
+transform:translateX(60px);
+transition:all 0.9s ease;
+}
+
+.reveal-left.active,
+.reveal-right.active{
+opacity:1;
+transform:translateX(0);
+}
+
+@media(max-width:950px){
+.nav-inner{
+flex-direction:column;
+align-items:flex-start;
+}
+.nav-links{
+display:none;
+}
+.overview-grid,
+.two-col,
+.screenshot-grid,
+.system-grid,
+.bottom-grid,
+.info-card{
+grid-template-columns:1fr;
+}
+.hero{
+min-height:80vh;
+}
+.section{
+padding:60px 0;
+}
+.system-card img{
+height:180px;
+}
+}
 </style>
 </head>
 
 <body>
-<div class="poster">
-<div class="top-strip"></div>
 
-<section class="hero">
-<img class="flag" src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Flag_of_the_United_Arab_Emirates.svg">
+<nav class="navbar">
+<div class="nav-inner">
+<div class="logo">Mirage Warning System</div>
+<div class="nav-links">
+<a href="#claim">Claim</a>
+<a href="#problem">Problem</a>
+<a href="#evidence">Evidence</a>
+<a href="#design">Design</a>
+<a href="#reasoning">Reasoning</a>
+<a href="#conclusion">Conclusion</a>
+</div>
+</div>
+</nav>
+
+<header class="hero">
+<div class="hero-content reveal">
+<img class="flag" src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Flag_of_the_United_Arab_Emirates.svg" alt="UAE Flag">
 <div class="title">Desert Highway Mirage Warning System</div>
 <div class="student">Fatima Lari · 10A</div>
 <div class="subtitle">Smart Road Warning System for Mirage Risk in UAE</div>
 <div class="desc">Using the physics of refraction, Snell’s Law, sensors, and real-time data to protect drivers, reduce accidents, and support Climate Action.</div>
-</section>
+<div class="hero-buttons">
+<a class="btn btn-primary" href="#evidence">View Evidence</a>
+<a class="btn btn-secondary" href="#design">See System Design</a>
+</div>
+</div>
+</header>
 
-<div class="cards">
-<div class="card"><div class="icon red">!</div><div><h3>Problem</h3><p>Mirages on hot UAE roads can confuse drivers by making the road look wet or shiny.</p></div></div>
-<div class="card"><div class="icon green">◉</div><div><h3>Physics</h3><p>Light bends through hot and cool air layers because of refraction.</p></div></div>
-<div class="card"><div class="icon navy">✓</div><div><h3>Solution</h3><p>Sensors detect mirage risk and activate warning signs before drivers reach dangerous areas.</p></div></div>
+<main>
+
+<div class="container">
+<div class="overview-grid">
+<div class="overview-card reveal">
+<div class="icon red">!</div>
+<h3>Problem</h3>
+<p>Mirages on hot UAE roads can confuse drivers by making the road look wet or shiny.</p>
 </div>
 
-<div class="content">
+<div class="overview-card reveal">
+<div class="icon green">◉</div>
+<h3>Physics</h3>
+<p>Light bends through hot and cool air layers because of refraction.</p>
+</div>
 
-<div class="section">
+<div class="overview-card reveal">
+<div class="icon navy">✓</div>
+<h3>Solution</h3>
+<p>Sensors detect mirage risk and activate warning signs before drivers reach dangerous areas.</p>
+</div>
+</div>
+</div>
+
+<section id="claim" class="section">
+<div class="container">
+<div class="section-card reveal">
 <div class="label">CLAIM</div>
-<h2>Opening Statement</h2>
+<h2 class="section-title">Opening Statement</h2>
 <p>Hot desert roads in the UAE can create dangerous mirages because sunlight heats the asphalt and forms layers of hot and cool air above the road. These air layers cause refraction, which bends light and can make the road appear wet even when it is dry. I claim that a solar-powered mirage warning system using temperature sensors, optical sensors, and digital warning signs can reduce driver confusion, improve road safety, and support Climate Action by reducing accidents, traffic delays, and wasted fuel.</p>
 </div>
+</div>
+</section>
 
-<div class="grid">
-<div class="dark">
-<h2>Why This Happens in UAE</h2>
+<section id="problem" class="section">
+<div class="container two-col">
+<div class="dark-panel reveal-left">
+<h2 class="section-title">Why This Happens in UAE</h2>
 <p>The UAE has extremely hot weather, strong sunlight, and long desert highways. When the road surface becomes very hot, the air directly above it becomes warmer and less dense than the cooler air above. Because light travels through these layers at slightly different speeds, the light bends. This is why drivers may see a false water-like reflection on the road.</p>
 </div>
-<div class="mirage-img"><span>Mirage appears like water on the road</span></div>
+<div class="image-panel reveal-right">
+<span>Mirage appears like water on the road</span>
 </div>
+</div>
+</section>
 
-<div class="section">
+<section id="evidence" class="section">
+<div class="container">
+<div class="section-card reveal">
 <div class="label">EVIDENCE: Research and Experiment Data</div>
-<h2>PhET Testing Results</h2>
+<h2 class="section-title">PhET Testing Results</h2>
 <p>Simulations on PhET “Bending Light” show that light changes direction when it passes between materials with different refractive indexes. This supports my project because mirages also happen when light passes through air layers with different densities and temperatures.</p>
+<div class="table-wrap">
 <table>
 <tr><th>Test</th><th>Medium Change</th><th>Refractive Index</th><th>Observation</th><th>Meaning</th></tr>
 <tr><td>Test 1</td><td>Air → Water</td><td>1.00 → 1.33</td><td>Medium bending</td><td>Light bends when it enters a denser medium.</td></tr>
@@ -100,33 +596,56 @@ li{margin-bottom:8px;line-height:1.6;}
 <tr><td>Real Road</td><td>Cool air → Hot air</td><td>Different air densities</td><td>Mirage effect</td><td>Hot air near the road bends light and makes the road appear wet.</td></tr>
 </table>
 </div>
+</div>
+</div>
+</section>
 
-<div class="section">
+<section class="section">
+<div class="container">
+<div class="section-card reveal">
 <div class="label">EVIDENCE: Calculations</div>
-<h2>Snell’s Law Calculation</h2>
+<h2 class="section-title">Snell’s Law Calculation</h2>
 <p>To support the simulation results, I used Snell’s Law. This shows mathematically that light bends more when the refractive index difference is larger.</p>
+<div class="table-wrap">
 <table>
 <tr><th>Case</th><th>Formula</th><th>Given Values</th><th>Result</th><th>Conclusion</th></tr>
 <tr><td>Air to Water</td><td>n₁ sin θ₁ = n₂ sin θ₂</td><td>n₁ = 1.00, n₂ = 1.33, θ₁ = 45°</td><td>θ₂ ≈ 32°</td><td>The ray bends toward the normal.</td></tr>
-<tr><td>Air to Glass</td><td>n₁ sin θ₁ = n₂ sin θ₂</td><td>n₁ = 1.00, n₂ = 1.50, θ₁ = 45°</td><td>θ₂ ≈ 28°</td><td>The ray bends even more because glass has a higher refractive index.</td></tr>
+<tr><td>Air to Glass</td><td>n₁ = 1.00, n₂ = 1.50</td><td>θ₁ = 45°</td><td>θ₂ ≈ 28°</td><td>The ray bends even more because glass has a higher refractive index.</td></tr>
 <tr><td>Mirage Connection</td><td>Light bends when refractive index changes</td><td>Hot and cool air have different densities</td><td>Light direction changes</td><td>This explains why mirages appear on hot UAE roads.</td></tr>
 </table>
 </div>
+</div>
+</div>
+</section>
 
-<div class="section">
+<section class="section">
+<div class="container">
+<div class="section-card reveal">
 <div class="label">EVIDENCE: Simulation Screenshots</div>
-<h2>PhET Simulation Screenshots</h2>
-<div class="screenshots">
-<div class="shot"><h3>Screenshot 1: Air → Water</h3><img src="Screenshot 2026-04-29 200150.png"><p>Light bent slightly when moving from air into water.</p></div>
-<div class="shot"><h3>Screenshot 2: Air → Glass</h3><img src="Screenshot 2026-04-29 200323.png"><p>Light bent more because glass has a higher refractive index.</p></div>
+<h2 class="section-title">PhET Simulation Screenshots</h2>
+<div class="screenshot-grid">
+<div class="shot">
+<h3>Screenshot 1: Air → Water</h3>
+<img src="Screenshot 2026-04-29 200150.png" alt="Air to water simulation">
+<p>Light bent slightly when moving from air into water.</p>
+</div>
+<div class="shot">
+<h3>Screenshot 2: Air → Glass</h3>
+<img src="Screenshot 2026-04-29 200323.png" alt="Air to glass simulation">
+<p>Light bent more because glass has a higher refractive index.</p>
 </div>
 </div>
+</div>
+</div>
+</section>
 
-<div class="section">
+<section id="design" class="section">
+<div class="container">
+<div class="section-card reveal">
 <div class="label">Design With Labels and Explanation</div>
-<h2>Model and Drawing of the System</h2>
-<img class="model" src="system-model.png">
-<p style="margin-top:18px;">This model shows the full mirage detection system. Temperature sensors and optical sensors detect heat distortion above the road. The processing unit calculates the mirage risk level and activates warning signs before drivers enter dangerous areas.</p>
+<h2 class="section-title">Model and Drawing of the System</h2>
+<img class="model" src="system-model.png" alt="System model">
+<p style="margin-top:20px;">This model shows the full mirage detection system. Temperature sensors and optical sensors detect heat distortion above the road. The processing unit calculates the mirage risk level and activates warning signs before drivers enter dangerous areas.</p>
 
 <div class="system-grid">
 <div class="system-card"><img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&w=600&q=80"><h3>Temperature Sensors</h3><p>Measure road and air temperatures.</p></div>
@@ -136,46 +655,80 @@ li{margin-bottom:8px;line-height:1.6;}
 <div class="system-card"><img src="https://img.freepik.com/premium-vector/solar-panel-clipart-vector-art-illustration_761413-17022.jpg?semt=ais_hybrid&w=740&q=80"><h3>Solar Power</h3><p>Keeps the system sustainable.</p></div>
 </div>
 </div>
+</div>
+</section>
 
-<div class="bottom">
-<div class="info">
-<img src="limitations-image.png">
-<div><h2>Limitations</h2>
+<section class="section">
+<div class="container bottom-grid">
+<div class="info-card reveal-left">
+<img src="limitations-image.png" alt="Limitations image">
+<div>
+<h2>Limitations</h2>
 <ul>
 <li>Mirages change depending on sunlight, wind, humidity, and road temperature.</li>
 <li>Dust and sand may cover sensors, so the system needs regular cleaning.</li>
 <li>PhET is only a simulation model and does not perfectly show real air temperature layers.</li>
-</ul></div>
+</ul>
+</div>
 </div>
 
-<div class="info">
-<img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=700&q=80">
-<div><h2>Safety Guidelines</h2>
+<div class="info-card reveal-right">
+<img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=700&q=80" alt="Safety road image">
+<div>
+<h2>Safety Guidelines</h2>
 <ul>
 <li>Drivers should reduce speed when they see “Mirage Risk.”</li>
 <li>Warning signs should be placed before long desert highways.</li>
 <li>Sensors should be cleaned regularly for accurate readings.</li>
-</ul></div>
+</ul>
 </div>
 </div>
+</div>
+</section>
 
-<div class="section">
+<section id="reasoning" class="section">
+<div class="container">
+<div class="section-card reveal">
 <div class="label">REASONING</div>
-<h2>Why This Design Makes Sense</h2>
+<h2 class="section-title">Why This Design Makes Sense</h2>
 <p>This design works because it connects the cause of mirages to the correct physics principle: refraction. When hot air forms above the road, light bends through layers of different density and creates a false water-like reflection. The PhET simulation and Snell’s Law calculations both show that light bends more when there is a larger difference between two mediums. Therefore, measuring temperature differences and detecting optical distortion can help predict mirage risk. The warning signs give drivers time to reduce speed and react safely. Using solar power makes the system realistic for long UAE desert highways because it reduces the need for extra electricity and supports SDG 13: Climate Action.</p>
 </div>
+</div>
+</section>
 
-<div class="sustain">
-<h2>Sustainability in Driving</h2>
+<section class="section">
+<div class="container">
+<div class="sustain reveal">
+<h2 class="section-title">Sustainability in Driving</h2>
 <p>Using solar-powered systems and smart technology helps create safer and more sustainable roads in the UAE. Fewer accidents and smoother traffic flow can reduce wasted fuel, unnecessary emissions, and traffic delays.</p>
 </div>
+</div>
+</section>
 
-<div class="final">
-<h2>Concluding Statement</h2>
+<section id="conclusion" class="section">
+<div class="container">
+<div class="final reveal">
+<h2 class="section-title">Concluding Statement</h2>
 <p>This project shows how optical physics can solve a real UAE problem. By applying refraction, Snell’s Law, sensor technology, and solar-powered warning signs, the Desert Highway Mirage Warning System can help reduce accidents, improve road safety, and support Climate Action in the UAE.</p>
 </div>
+</div>
+</section>
 
-</div>
-</div>
+</main>
+
+<script>
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if(entry.isIntersecting){
+entry.target.classList.add('active');
+}
+});
+}, { threshold: 0.15 });
+
+reveals.forEach(item => observer.observe(item));
+</script>
+
 </body>
 </html>
